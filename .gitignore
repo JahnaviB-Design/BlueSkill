@@ -1,0 +1,4 @@
+blueskill.db
+__pycache__/
+.env
+*.pyc

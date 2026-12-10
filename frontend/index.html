@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueSkill — Exchange Skills, Grow Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('home');return false;"><span class="brand-mark">🐙</span>Blue<span>Skill</span></a>
+    <nav id="nav" class="nav">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('browse')">Browse Skills</button>
+      <button onclick="showPage('requests')">Swap Requests</button>
+      <button onclick="showPage('swaps')">My Swaps</button>
+      <button onclick="showPage('profile')">Profile</button>
+    </nav>
+    <div class="auth-actions" id="authActions">
+      <button class="btn ghost" onclick="showAuth('login')">Log In</button>
+      <button class="btn blue" onclick="showAuth('signup')">Sign Up</button>
+    </div>
+    <button class="menu-toggle" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </header>
+
+  <main class="container">
+    <section id="authView" class="auth-card hidden">
+      <div class="auth-copy">
+        <p class="eyebrow">WELCOME TO BLUESKILL</p>
+        <h1 id="authTitle">Exchange Skills,<br><span>Grow Together.</span></h1>
+        <p>Share what you know. Learn something new. Build connections through skill exchange.</p>
+      </div>
+      <form id="authForm" class="panel form-panel">
+        <h2 id="formTitle">Create your account</h2>
+        <label id="nameLabel">Full name<input id="nameInput" placeholder="Your name" autocomplete="name"></label>
+        <label>Email<input id="emailInput" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+        <label>Password<input id="passwordInput" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn green full" id="authSubmit">Create account</button>
+        <p class="muted center" id="authSwitch">Already a member? <a href="#" onclick="showAuth('login');return false;">Log in</a></p>
+        <p id="authMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div id="page-home" class="page">
+        <div class="hero">
+          <div><p class="eyebrow">LEARN • SHARE • CONNECT</p><h1>Skill exchange<br><span>for Everyone.</span></h1>
+          <p>A community where you can teach what you know and learn what you've always wanted.</p>
+          <div class="hero-actions"><button class="btn green" onclick="showPage('browse')">Discover skills →</button><button class="btn outline" onclick="showPage('profile')">Share a skill</button></div></div>
+          <div class="mascot">🐙<small>Meet Capri!</small></div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div>🔁</div><h3>Swap skills</h3><p>Exchange what you know and what you want to learn.</p></article>
+          <article class="feature"><div>🤝</div><h3>Meet learners</h3><p>Connect with people who share your interests.</p></article>
+          <article class="feature"><div>🌱</div><h3>Grow together</h3><p>Build skills, confidence and friendships.</p></article>
+        </div>
+        <div class="section-head"><div><p class="eyebrow">FIND YOUR NEXT EXCHANGE</p><h2>Explore skills</h2></div><button class="btn blue" onclick="showPage('browse')">Browse all →</button></div>
+        <div id="homeSkills" class="cards"></div>
+      </div>
+
+      <div id="page-browse" class="page hidden">
+        <div class="page-heading"><p class="eyebrow">FIND YOUR NEXT SKILL</p><h1>Discover New Skills</h1><p>Explore skills, find people to learn with and start your next exchange.</p></div>
+        <div class="toolbar"><input id="skillSearch" placeholder="Search for a skill (e.g. guitar, coding, painting)" oninput="loadSkills()">
+          <select id="categoryFilter" onchange="loadSkills()"><option>All Categories</option><option>Art & Crafts</option><option>Languages</option><option>Technology</option><option>Music</option><option>Sports & Fitness</option><option>Cooking & Food</option><option>Personal Growth</option><option>Others</option></select></div>
+        <div id="skillsGrid" class="cards"></div>
+      </div>
+
+      <div id="page-requests" class="page hidden">
+        <div class="page-heading"><p class="eyebrow">YOUR EXCHANGES</p><h1>Swap Requests</h1><p>Manage your skill swap requests and keep track of your exchanges.</p></div>
+        <div id="requestsList" class="stack"></div>
+      </div>
+
+      <div id="page-swaps" class="page hidden">
+        <div class="page-heading"><p class="eyebrow">LEARN TOGETHER</p><h1>My Swaps</h1><p>Your upcoming sessions and exchange history.</p></div>
+        <div id="sessionsList" class="cards"></div>
+      </div>
+
+      <div id="page-profile" class="page hidden">
+        <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1>My Profile</h1><p>Tell the community what you can teach and what you'd love to learn.</p></div>
+        <div class="panel form-panel">
+          <form id="profileForm">
+            <label>Username<input id="profileUsername" placeholder="yourusername"></label>
+            <label>About me<textarea id="profileBio" rows="3" placeholder="A little about yourself..."></textarea></label>
+            <label>Skills I can teach (comma separated)<input id="profileTeach" placeholder="Guitar, Baking"></label>
+            <label>Skills I want to learn (comma separated)<input id="profileLearn" placeholder="Painting, Coding"></label>
+            <button class="btn green">Save profile</button><p id="profileMessage" class="message"></p>
+          </form>
+          <hr>
+          <h3>Publish a skill</h3>
+          <form id="skillForm">
+            <label>Skill name<input id="newSkillTitle" required placeholder="e.g. Learn Guitar"></label>
+            <label>Category<select id="newSkillCategory"><option>Music</option><option>Art & Crafts</option><option>Technology</option><option>Languages</option><option>Sports & Fitness</option><option>Cooking & Food</option><option>Personal Growth</option><option>Others</option></select></label>
+            <label>Description<textarea id="newSkillDescription" rows="2" placeholder="What can someone learn from you?"></textarea></label>
+            <button class="btn blue">Publish skill</button><p id="skillMessage" class="message"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="welcomeView" class="welcome panel">
+      <p class="eyebrow">A COMMUNITY BUILT ON SHARING</p><h1>Exchange Skills,<br><span>Grow Together.</span></h1>
+      <p>BlueSkill brings people together to share knowledge, learn new abilities and grow through collaboration.</p>
+      <button class="btn green" onclick="showAuth('signup')">Get started →</button>
+      <button class="btn outline" onclick="showAuth('login')">Log in</button>
+    </section>
+  </main>
+
+  <footer><strong>BlueSkill</strong><span>Owned by Jahnavi B. and Sharmila</span><span>Designed and developed by Jahnavi B.</span><span>Researched by Sharmila</span></footer>
+
+  <div id="modal" class="modal hidden"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
