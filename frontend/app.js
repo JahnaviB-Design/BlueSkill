@@ -64,8 +64,7 @@ async function logout(){
   try{await api("/api/auth/logout",{method:"POST"});}catch(e){}
   token="";me=null;localStorage.removeItem("bs_token");
   document.getElementById("appView").classList.add("hidden");
-  document.getElementById("authActions").innerHTML='<button class="btn ghost" onclick="showAuth(\\'login\\')">Log In</button><button class="btn blue" onclick="showAuth(\\'signup\\')">Sign Up</button>';
-  document.getElementById("welcomeView").classList.remove("hidden");toast("Logged out.");
+document.getElementById("authActions").innerHTML = `<button class="btn ghost" onclick="showAuth('login')">Log In</button><button class="btn blue" onclick="showAuth('signup')">Sign Up</button>`;  document.getElementById("welcomeView").classList.remove("hidden");toast("Logged out.");
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function skillCard(s){
