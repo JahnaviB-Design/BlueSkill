@@ -30,7 +30,7 @@ function showAuth(mode){
   document.getElementById("authTitle").innerHTML=signup?'Exchange Skills,<br><span>Grow Together.</span>':'Welcome back!';
   document.getElementById("formTitle").textContent=signup?"Create your account":"Log in to BlueSkill";
   document.getElementById("authSubmit").textContent=signup?"Create account":"Log in";
-  document.getElementById("authSwitch").innerHTML=signup?'Already a member? <a href="#" onclick="showAuth(\\'login\\');return false;">Log in</a>':'New to BlueSkill? <a href="#" onclick="showAuth(\\'signup\\');return false;">Create an account</a>';
+  document.getElementById("authActions").innerHTML = `<button class="btn ghost" onclick="showAuth('login')">Log In</button><button class="btn blue" onclick="showAuth('signup')">Sign Up</button>`;
 }
 function showPage(name){
   if(!token){showAuth("login");return;}
